@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    # 公開直後の版は掴まない（乗っ取られた版が見つかるまでの猶予）。
+    # セキュリティ更新には cooldown が掛からない。
+    cooldown:
+      default-days: 7
     groups:
       all-actions:
         patterns:
@@ -13,6 +17,11 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    # 公開直後の版は掴まない。Dependabot はリポジトリの .npmrc を読まないので、
+    # .npmrc の min-release-age と同じ7日をここにも置く（片方だけ変えない）。
+    # セキュリティ更新には cooldown が掛からないので、緊急のパッチは待たされない。
+    cooldown:
+      default-days: 7
     groups:
       patch:
         update-types:
